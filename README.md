@@ -49,7 +49,7 @@ public class Quickstart {
         Task task = client.tasks().run(
             "seedance-2.0",
             Map.of(
-                "prompt", "a cyan glass data center entrance",
+                "aspect_ratio", "16:9", "prompt", "a cyan glass data center entrance",
                 "resolution", "1080p"
             ),
             RunOptions.builder()
@@ -89,7 +89,7 @@ import java.util.Map;
 
 CreatedTask created = client.tasks().create(
     "seedance-2.0",
-    Map.of("prompt", "...", "resolution", "720p"),
+    Map.of("aspect_ratio", "16:9", "prompt", "...", "resolution", "720p"),
     Map.of("url", "https://your-app.com/hiapi/callback", "when", "final")
 );
 System.out.println(created.getTaskId());
@@ -126,7 +126,7 @@ RunOptions opts = RunOptions.builder()
     .onUpdate(t -> System.out.println("status: " + t.getStatus()))
     .build();
 
-Task task = client.tasks().run("seedance-2.0", Map.of("prompt", "..."), opts);
+Task task = client.tasks().run("seedance-2.0", Map.of("aspect_ratio", "16:9", "prompt", "..."), opts);
 ```
 
 ## Model routes
@@ -161,7 +161,7 @@ task submission safe to retry — retrying the same key + same body within about
 ```java
 CreatedTask created = client.tasks().create(
     "seedance-2.0",
-    Map.of("prompt", "..."),
+    Map.of("aspect_ratio", "16:9", "prompt", "..."),
     CreateOptions.builder().idempotencyKey("order-8472:video").build()
 );
 if (created.isIdempotentReplay()) {

@@ -13,7 +13,7 @@ import java.time.Duration;
  *     HiAPI client = new HiAPI("sk-...");
  *     Task task = client.tasks().run(
  *             "seedance-2.0",
- *             java.util.Map.of("prompt", "a cyan glass data center", "resolution", "1080p"));
+ *             java.util.Map.of("aspect_ratio", "16:9", "prompt", "a cyan glass data center", "resolution", "1080p"));
  *     System.out.println(task.getOutput().get(0).getUrl());
  * </pre>
  *
